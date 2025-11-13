@@ -1,0 +1,164 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.users__block {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 30px;
+  width: 600px;
+}
+
+.users__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  
+  list-style: none;
+
+  border: 1px solid #00000080;
+}
+
+.users__list button {
+  width: 100%;
+
+  text-align: left;
+  font-weight: normal;
+
+  border: 1px solid #00000080;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.users__list button:hover {
+  background-color: #0000001c;
+  border-radius: 0;
+}
+
+.users__list button:focus {
+  background-color: transparent;
+  border-color: transparent;  
+  border-radius: 0;
+  outline: none;
+}
+
+.users__list button.selected {
+  color: #ffffff;
+  background-color: #0f80fa;
+  border-color: #0356ae;
+}
+
+.users__item {
+  --size-item: 300px;
+
+  display: flex;
+  flex-direction: column;
+  width: var(--size-item);
+
+  border: 1px solid #00000080;
+}
+
+.users__item > img {
+  box-sizing: border-box;
+  width: var(--size-item);
+
+  border: 1px solid #00000080;
+}
+
+.users__item > div {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 20px;
+
+  text-align: left;
+  font-weight: normal;
+
+  border: 1px solid #00000080;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.loading-img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--size-item);
+  height: var(--size-item);
+
+  font-size: 50px;  
+
+  background-image: linear-gradient(to right, #003cff, #be913c, #a2a233, #489849);
+  background-size: 200% 100%;
+
+  animation: gradient-animation 5s ease infinite;
+}
+
+.loading-img::after {
+  content: "Loading photo";
+  text-align: center;
+}
+
+.output {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;  
+  gap: 20px;
+  padding: 20px;
+
+  background-color: #0000005f;
+
+  pointer-events: none;
+}
+
+.loading {
+  padding: 10px 20px;
+
+  font-size: 30px;  
+  font-weight: bold;
+  
+  color: #ffffff;
+
+  background-color: #00000093;
+  border-radius: 20px;
+}
+
+.msg-error {
+  padding: 10px 20px;
+
+  font-size: 30px;  
+  font-weight: bold;
+  white-space: pre-line;
+  
+  color: #ffffff;
+
+  background-color: #cb292993;
+  border-radius: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
